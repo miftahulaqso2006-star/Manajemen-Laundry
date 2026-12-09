@@ -61,6 +61,8 @@ int hitungBiaya(float berat, string layanan);
 void rekapBiaya(ListPelanggan L);
 bool updateStatus(ListPelanggan &L);
 void laporanPesanan(ListPelanggan L);
-
+void insertData(ListPelanggan &L);
+string inputAngka(string pesan);
+string inputHuruf(string pesan);
 
 #endif // TUBES_H_INCLUDED
