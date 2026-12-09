@@ -98,12 +98,12 @@ void printParent(ListPelanggan L){
     }
 }
 
-adrPesanan createChild(string id, string jenis, string layanan, string masuk, string selesai, float berat){
+adrPesanan createChild(string id, string paket, string layanan, string masuk, string selesai, float berat){
     adrPesanan q = new ElmPesanan;
 
     q->info.idPesanan = id;
-    q->info.jenisLaundry = jenis;
     q->info.jenisLayanan = layanan;
+    q->info.paketKecepatan = paket;
     q->info.berat = berat;
     q->info.tanggalMasuk = masuk;
     q->info.tanggalSelesai = selesai;
@@ -163,14 +163,14 @@ void printChild(adrPelanggan p){
         adrPesanan q = p->firstChild;
 
         while (q != nullptr){
-            cout << "ID Pesanan      :" << q->info.idPesanan << endl;
-            cout << "Jenis Laundry   :" << q->info.jenisLaundry << endl;
-            cout << "Jenis Layanan   :" << q->info.jenisLayanan << endl;
-            cout << "Berat           :" << q->info.berat << " kg" << endl;
-            cout << "Tanggal Masuk   :" << q->info.tanggalMasuk << endl;
-            cout << "Tanggal Selesai :" << q->info.tanggalSelesai << endl;
-            cout << "Total Biaya     :Rp" << q->info.biaya << endl;
-            cout << "Status          :" << q->info.status << endl;
+            cout << "ID Pesanan        :" << q->info.idPesanan << endl;
+            cout << "Jenis Layanan     :" << q->info.jenisLayanan << endl;
+            cout << "Paket Kecepatan   :" << q->info.paketKecepetan << endl;
+            cout << "Berat             :" << q->info.berat << " kg" << endl;
+            cout << "Tanggal Masuk     :" << q->info.tanggalMasuk << endl;
+            cout << "Tanggal Selesai   :" << q->info.tanggalSelesai << endl;
+            cout << "Total Biaya       : Rp" << q->info.biaya << endl;
+            cout << "Status            :" << q->info.status << endl;
             cout << "-------------------------" << endl;
 
             q = q->next;
@@ -188,8 +188,7 @@ adrPesanan findChild(ListPelanggan L, string id){
             if (q->info.idPesanan == id){
                 return q;
             }
-            q =
-             q->next;
+            q = q->next;
         }
         p = p->next;
     }
@@ -219,32 +218,41 @@ void printAll(ListPelanggan L){
     }
 }
 
-int hitungBiaya(float berat, string layanan){
+int hitungBiaya(float berat, string layanan, string paket){
     int tarif;
 
-    if (layanan == "Reguler"){
-        tarif = 6500;
-    }else if (layanan == "Express"){
-        tarif = 10000;
-    }else{
-        cout << "Pilih layanan yang tersedia" << endl;
-        cin >> layanan;
+    if (layanan == "Cuci"){
+        if (paket == "Reguler"){
+            tarif = 4000;
+        }else if (paket == "Express"){
+            tarif = 7000;
+        }
+    }else if (layanan == "Setrika"){
+        if (paket == "Reguler"){
+            tarif = 3500;
+        }else if (paket == "Express"){
+            tarif = 6000;
+        }
+    }else if (layanan == "Cuci+Setrika"){
+        if (paket == "Reguler"){
+            tarif = 6500;
+        }else if (paket == "Express"){
+            tarif = 10000;
+        }
     }
-
     return berat * tarif;
 }
 
 void rekapBiaya(ListPelanggan L){
     adrPelanggan p = L.first;
     int totalSemua = 0;
-    int totalPelanggan;
+    int totalPelanggan = 0;
 
     if (p == nullptr){
         cout << "Tidak ada data" << endl;
     }else{
         while (p != nullptr){
             adrPesanan q = p->firstChild;
-            totalPelanggan = 0;
 
             while (q != nullptr){
                 totalPelanggan = totalPelanggan + q->info.biaya;
@@ -266,11 +274,9 @@ void rekapBiaya(ListPelanggan L){
 
 bool updateStatus(ListPelanggan &L){
     string id;
-    int pilihan;
+    string pilihan;
 
-    cout << "Masukkan ID pesanan: ";
-    cin >> id;
-
+    id = inputAngka("Masukkan ID pesanan: ");
     adrPesanan q = findChild(L, id);
 
     if (q == nullptr){
@@ -283,7 +289,7 @@ bool updateStatus(ListPelanggan &L){
         cout << "1. Menunggu" << endl;
         cout << "2. Diproses" << endl;
         cout << "3. Selesai" << endl;
-        cout << "Pilihan: ";
+        pilihan = inputAngka("Pilihan; ");
         cin >> pilihan;
 
         if (pilihan == 1){
@@ -335,8 +341,80 @@ void insertDataPelanggan(ListPelanggan L){
     adrPelanggan p;
     adrPesanan q;
 
-    p = createParent( )
+    p = createParent("0001", "IlhamA", "08123456789");
+    insertParent(L, p);
+    q = createChild("001", "Cuci", "Reguler", "01-12-2026", "03-12-2026", 3);
+    insertChild(p,q);
+    q = createChild("002", "Cuci+Setrika", "Reguler", "01-12-2026", "03-12-2026", 2);
+    insertChild(p,q);
 
+    p = createParent("0002", "Dimas", "08219494303");
+    insertParent(L, p);
+    q = createChild("001", "Cuci+Setrika", "Reguler", "01-12-2026", "03-12-2026", 4);
+    insertChild(p,q);
+
+    p = createParent("0003", "Siti", "08112429298");
+    insertParent(L, p);
+    q = createChild("001", "Cuci+Setrika", "Express", "02-12-2026", "03-12-2026", 3);
+    insertChild(p,q);
+
+    p = createParent("0004", "Budi", "08123840284");
+    insertParent(L, p);
+    q = createChild("001", "Cuci+Setrika", "Reguler", "02-12-2026", "04-12-2026", 2);
+    insertChild(p,q);
+    q = createChild("002", "Setrika", "Express", "02-12-2026", "03-12-2026", 1);
+    insertChild(p,q);
+
+    p = createParent("0005", "Yanti", "08139485028");
+    insertParent(L, p);
+    q = createChild("001", "Cuci", "Express", "05-12-2026", "06-12-2026", 3);
+    insertChild(p,q);
+    q = createChild("002", "Setrika", "Express", "09-12-2026", "10-12-2026", 1);
+    insertChild(p,q);
 }
 
-void inputAngka()
+void inputAngka(string pesan){
+    string s;
+    bool valid = false;
+    int i = 0;
+    
+    while (!valid){
+        cout << pesan;
+        cin >> s;
+
+        valid = true;
+        while (s[i] < s.length()){
+            if (s[i] < '0' || s[i] > '9'){
+                valid = false;
+            }
+            i = i + 1;
+        }
+        if (!valid){
+            cout << "Input harus berupa angka! Silahkan input ulang." << endl;
+        }
+    }
+    return s;
+}
+
+void inputHuruf(string pesan){
+    string s;
+    bool valid = false;
+    int i = 0;
+    
+    while (!valid){
+        cout << pesan;
+        cin >> s;
+
+        valid = true;
+        while (s[i] < s.length()){
+            if (!((s[i] >= 'a' && s[i] <= 'z') || (s[i] >= 'A' && s[i] <= 'Z'))){
+                valid = false;
+            }
+            i = i + 1;
+        }
+        if (!valid){
+            cout << "Input harus berupa huruf! Silahkan input ulang." << endl;
+        }
+    }
+    return s;
+}
