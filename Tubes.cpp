@@ -1,0 +1,342 @@
+#include <iostream>
+#include "Tubes.h"
+
+using namespace std;
+
+void createList(ListPelanggan &L){
+    L.first = nullptr;
+    L.last = nullptr;
+}
+
+bool isEmpty(ListPelanggan L){
+    return L.first == nullptr;
+}
+
+adrPelanggan createParent(string id, string nama, string noHP){
+    adrPelanggan p = new ElmPelanggan;
+
+    p->info.idPelanggan = id;
+    p->info.nama = nama;
+    p->info.noHP = noHP;
+    p->next = nullptr;
+    p->prev = nullptr;
+    p->firstChild = nullptr;
+    p->lastChild = nullptr;
+
+    return p;
+}
+
+void insertParent(ListPelanggan &L, adrPelanggan p){
+    if (isEmpty(L)){
+        L.first = p;
+        L.last = p;
+    }else{
+        p->prev = L.last;
+        L.last->next = p;
+        L.last = p;
+    }
+}
+
+void deleteParent(ListPelanggan &L, string id){
+    adrPelanggan p = findParent(L, id);
+
+    if (p == nullptr){
+        cout << "Pelanggan tidak ditemukan" << endl;
+    }else{
+        adrPesanan q = p->firstChild;
+
+        while (q != nullptr){
+            adrPesanan deleteP = q;
+            q = q->next;
+            delete deleteP;
+        }
+        if (p == L.first && p == L.last){
+            L.first = nullptr;
+            L.last = nullptr;
+        }else if (p == L.first){
+            L.first = p->next;
+            L.first->prev = nullptr;
+        }else if (p == L.last){
+            L.last = p->prev;
+            L.last->next = nullptr;
+        }else{
+            p->prev->next = p->next;
+            p->next->prev = p->prev;
+        }
+
+        delete p;
+        cout << "Data pelanggan berhasil dihapus" << endl;
+    }
+}
+
+adrPelanggan findParent(ListPelanggan L, string id){
+    adrPelanggan p = L.first;
+
+    while (p != nullptr){
+        if (p->info.idPelanggan == id){
+            return p;
+        }
+        p = p->next;
+    }
+    return nullptr;
+}
+
+void printParent(ListPelanggan L){
+    adrPelanggan p = L.first;
+
+    if (isEmpty(L)){
+        cout << "Data pelanggan masih kosong" << endl;
+    }else{
+        while (p != nullptr){
+            cout << "ID Pelanggan :" << p->info.idPelanggan << endl;
+            cout << "Nama         :" << p->info.nama << endl;
+            cout << "No HP        :" << p->info.noHP << endl;
+            cout << "-------------------------" << endl;
+
+            p = p->next;
+        }
+    }
+}
+
+adrPesanan createChild(string id, string jenis, string layanan, string masuk, string selesai, float berat){
+    adrPesanan q = new ElmPesanan;
+
+    q->info.idPesanan = id;
+    q->info.jenisLaundry = jenis;
+    q->info.jenisLayanan = layanan;
+    q->info.berat = berat;
+    q->info.tanggalMasuk = masuk;
+    q->info.tanggalSelesai = selesai;
+    q->info.biaya = hitungBiaya(berat, layanan);
+    q->info.status = "Menunggu";
+    q->next = nullptr;
+
+    return q;
+}
+
+void insertChild(adrPelanggan p, adrPesanan q){
+    if (p->firstChild == nullptr){
+        p->firstChild = q;
+        p->lastChild = q;
+    }else{
+        p->lastChild->next = q;
+        p->lastChild = q;
+    }
+}
+
+void deleteChild(adrPelanggan p, string id){
+    adrPesanan q = p->firstChild;
+    adrPesanan prev = nullptr;
+    bool ketemu = false;
+
+    while (q != nullptr && !ketemu){
+        if (q->info.idPesanan == id){
+            ketemu = true;
+
+            if (prev == nullptr){
+                p->firstChild = q->next;
+            }else{
+                prev->next = q->next;
+            }
+
+            if (q == p->lastChild){
+                p->lastChild = prev;
+            }
+
+            delete q;
+            cout << "Pesanan berhasil dihapus!" << endl;
+        }else{
+            prev = q;
+            q = q->next;
+        }
+    }
+
+    if (!ketemu){
+        cout << "Pesanan tidak ditemukan!" << endl;
+    }
+}
+
+void printChild(adrPelanggan p){
+    if (p->firstChild == nullptr){
+        cout  << "Pelanggan belum memiliki pesanan" << endl;
+    }else{
+        adrPesanan q = p->firstChild;
+
+        while (q != nullptr){
+            cout << "ID Pesanan      :" << q->info.idPesanan << endl;
+            cout << "Jenis Laundry   :" << q->info.jenisLaundry << endl;
+            cout << "Jenis Layanan   :" << q->info.jenisLayanan << endl;
+            cout << "Berat           :" << q->info.berat << " kg" << endl;
+            cout << "Tanggal Masuk   :" << q->info.tanggalMasuk << endl;
+            cout << "Tanggal Selesai :" << q->info.tanggalSelesai << endl;
+            cout << "Total Biaya     :Rp" << q->info.biaya << endl;
+            cout << "Status          :" << q->info.status << endl;
+            cout << "-------------------------" << endl;
+
+            q = q->next;
+        }
+    }
+}
+
+adrPesanan findChild(ListPelanggan L, string id){
+    adrPelanggan p = L.first;
+
+    while (p != nullptr){
+        adrPesanan q = p->firstChild;
+
+        while (q != nullptr){
+            if (q->info.idPesanan == id){
+                return q;
+            }
+            q =
+             q->next;
+        }
+        p = p->next;
+    }
+    return nullptr;
+}
+
+void printAll(ListPelanggan L){
+    adrPelanggan p = L.first;
+
+    if (isEmpty(L)){
+        cout << "Belum ada data pelanggan" << endl;
+    }else{
+        while (p != nullptr){
+        cout << "================================" << endl;
+        cout << "DATA PELANGGAN" << endl;
+        cout << "================================" << endl;
+        cout << "ID Pelanggan : " << p->info.idPelanggan << endl;
+        cout << "Nama         : " << p->info.nama << endl;
+        cout << "No HP        : " << p->info.noHP << endl;
+
+        cout << "\nDATA PESANAN" << endl;
+        printChild(p);
+
+        p = p->next;
+
+        }
+    }
+}
+
+int hitungBiaya(float berat, string layanan){
+    int tarif;
+
+    if (layanan == "Reguler"){
+        tarif = 6500;
+    }else if (layanan == "Express"){
+        tarif = 10000;
+    }else{
+        cout << "Pilih layanan yang tersedia" << endl;
+        cin >> layanan;
+    }
+
+    return berat * tarif;
+}
+
+void rekapBiaya(ListPelanggan L){
+    adrPelanggan p = L.first;
+    int totalSemua = 0;
+    int totalPelanggan;
+
+    if (p == nullptr){
+        cout << "Tidak ada data" << endl;
+    }else{
+        while (p != nullptr){
+            adrPesanan q = p->firstChild;
+            totalPelanggan = 0;
+
+            while (q != nullptr){
+                totalPelanggan = totalPelanggan + q->info.biaya;
+                q = q->next;
+            }
+
+            cout << "Nama Pelanggan : " << p->info.nama << endl;
+            cout << "Total Biaya    : Rp" << totalPelanggan << endl;
+
+            totalSemua = totalSemua + totalPelanggan;
+            p = p->next;
+        }
+
+        cout << "================================" << endl;
+        cout << "TOTAL SELURUH LAUNDRY: Rp" << totalSemua << endl;
+        cout << "================================" << endl;
+    }
+}
+
+bool updateStatus(ListPelanggan &L){
+    string id;
+    int pilihan;
+
+    cout << "Masukkan ID pesanan: ";
+    cin >> id;
+
+    adrPesanan q = findChild(L, id);
+
+    if (q == nullptr){
+        cout << "Pesanan tidak ditemukan!" << endl;
+        return false;
+    } else {
+        cout << "Status saat ini: " << q->info.status << endl;
+
+        cout << "\nPilih Status Baru:" << endl;
+        cout << "1. Menunggu" << endl;
+        cout << "2. Diproses" << endl;
+        cout << "3. Selesai" << endl;
+        cout << "Pilihan: ";
+        cin >> pilihan;
+
+        if (pilihan == 1){
+            q->info.status = "Menunggu";
+            cout << "Status berhasil diubah!" << endl;
+        }else if (pilihan == 2){
+            q->info.status = "Diproses";
+            cout << "Status berhasil diubah!" << endl;
+        }else if (pilihan == 3){
+            q->info.status = "Selesai";
+            cout << "Status berhasil diubah!" << endl;
+        }else{
+            cout << "Pilihan tidak valid!" << endl;
+            return false;
+        }
+    }
+    return true;
+}
+
+void laporanPesanan(ListPelanggan L){
+    adrPelanggan p = L.first;
+    adrPesanan q;
+
+    int totalPesanan = 0;
+    int pesananSelesai = 0;
+
+    while (p != nullptr){
+        q = p->firstChild;
+
+        while (q != nullptr){
+            totalPesanan = totalPesanan + 1;
+
+            if (q->info.status == "Selesai"){
+                pesananSelesai = pesananSelesai + 1;
+            }
+
+            q = q->next;
+        }
+
+        p = p->next;
+    }
+
+    cout << "\n===== LAPORAN PESANAN LAUNDRY =====" << endl;
+    cout << "Jumlah Seluruh Pesanan : " << totalPesanan << endl;
+    cout << "Jumlah Pesanan Selesai : " << pesananSelesai << endl;
+}
+
+void insertDataPelanggan(ListPelanggan L){
+    adrPelanggan p;
+    adrPesanan q;
+
+    p = createParent( )
+
+}
+
+void inputAngka()
