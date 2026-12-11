@@ -79,7 +79,7 @@ int main(){
         }else if (pilihan == "5"){
             cout << "\n--- TAMBAH PESANAN ---" << endl;
             id = inputAngka("Masukkan ID Pelanggan: ");
-            p = findParent(L, idPelanggan);
+            p = findParent(L, id);
 
             if (p != nullptr){
                 idPesanan = inputAngka("Masukkan ID Pesanan: ");
@@ -158,7 +158,7 @@ int main(){
 
             cout << "\n--- CARI PESANAN ---" << endl;
             idPesanan = inputAngka("Masukkan ID Pesanan: ");
-            q = findChild(L, id);
+            q = findChild(L, idPesanan);
 
             if (q == nullptr){
                 cout << "Pesanan tidak ditemukan!" << endl;
@@ -175,7 +175,7 @@ int main(){
             }
 
         }else if (pilihan == "8"){
-            cout << "\n--- CARI PESANAN ---" << endl;
+            cout << "\n--- TAMPILKAN PESANAN PELANGGAN ---" << endl;
             id = inputAngka("Masukkan ID Pelanggan: ");
             p = findParent(L, id);
 
@@ -187,19 +187,19 @@ int main(){
             }
 
         }else if (pilihan == "9"){
-            cout << "\n--- Rekap Biaya Laundry ---" << endl;
+            cout << "\n--- REKAP BIAYA LAUNDRY ---" << endl;
             rekapBiaya(L);
 
         }else if (pilihan == "10"){
-            cout << "\n--- Ubah Status Pesanan ---" << endl;
+            cout << "\n--- UBAH STATUS PESANAN ---" << endl;
             updateStatus(L);
 
         }else if (pilihan == "11"){
-            cout << "\n--- Laporan Pesanan ---" << endl;
+            cout << "\n--- LAPORAN PESANAN ---" << endl;
             laporanPesanan(L);
 
         }else if (pilihan == "12"){
-            cout << "\n--- SEMUA DATA LAUNDRY ---" << endl;
+            cout << "\n--- TAMPILKAN SEMUA DATA ---" << endl;
             printAll(L);
 
         }else if (pilihan == "0"){
