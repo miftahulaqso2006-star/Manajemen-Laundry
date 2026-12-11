@@ -337,7 +337,7 @@ void laporanPesanan(ListPelanggan L){
     cout << "Jumlah Pesanan Selesai : " << pesananSelesai << endl;
 }
 
-void insertDataPelanggan(ListPelanggan L){
+void insertDataPelanggan(ListPelanggan &L){
     adrPelanggan p;
     adrPesanan q;
 
@@ -373,7 +373,7 @@ void insertDataPelanggan(ListPelanggan L){
     insertChild(p,q);
 }
 
-void inputAngka(string pesan){
+string inputAngka(string pesan){
     string s;
     bool valid = false;
     int i = 0;
@@ -396,7 +396,7 @@ void inputAngka(string pesan){
     return s;
 }
 
-void inputHuruf(string pesan){
+string inputHuruf(string pesan){
     string s;
     bool valid = false;
     int i = 0;
