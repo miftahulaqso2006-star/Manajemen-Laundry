@@ -350,26 +350,26 @@ void insertDataPelanggan(ListPelanggan &L){
 
     p = createParent("0002", "Dimas", "08219494303");
     insertParent(L, p);
-    q = createChild("001", "Reguler", "Cuci+Setrika", "01-12-2026", "03-12-2026", 4);
+    q = createChild("003", "Reguler", "Cuci+Setrika", "01-12-2026", "03-12-2026", 4);
     insertChild(p,q);
 
     p = createParent("0003", "Siti", "08112429298");
     insertParent(L, p);
-    q = createChild("001", "Express", "Cuci+Setrika", "02-12-2026", "03-12-2026", 3);
+    q = createChild("004", "Express", "Cuci+Setrika", "02-12-2026", "03-12-2026", 3);
     insertChild(p,q);
 
     p = createParent("0004", "Budi", "08123840284");
     insertParent(L, p);
-    q = createChild("001", "Reguler", "Cuci+Setrika", "02-12-2026", "04-12-2026", 2);
+    q = createChild("005", "Reguler", "Cuci+Setrika", "02-12-2026", "04-12-2026", 2);
     insertChild(p,q);
-    q = createChild("002", "Express", "Setrika", "02-12-2026", "03-12-2026", 1);
+    q = createChild("006", "Express", "Setrika", "02-12-2026", "03-12-2026", 1);
     insertChild(p,q);
 
     p = createParent("0005", "Yanti", "08139485028");
     insertParent(L, p);
-    q = createChild("001", "Express", "Cuci", "05-12-2026", "06-12-2026", 3);
+    q = createChild("007", "Express", "Cuci", "05-12-2026", "06-12-2026", 3);
     insertChild(p,q);
-    q = createChild("002", "Express", "Setrika", "09-12-2026", "10-12-2026", 1);
+    q = createChild("008", "Express", "Setrika", "09-12-2026", "10-12-2026", 1);
     insertChild(p,q);
 }
 
