@@ -44,34 +44,24 @@ int main(){
             if (findParent(L, id) != nullptr){
                 cout << "ID pelanggan sudah digunakan!" << endl;
             }else{
-                cout << "Masukkan Nama         : ";
-                cin >> nama;
-                cout << "Masukkan No HP        : ";
-                cin >> noHP;
+                nama = inputHuruf("Masukkan Nama         : ");
+                noHP = inputAngka("Masukkan No HP        : ");
 
-                adrPelanggan p = createParent(id, nama, noHP);
+                p = createParent(id, nama, noHP);
                 insertParent(L, p);
 
                 cout << "Pelanggan berhasil ditambahkan!" << endl;
             }
 
-        }else if (pilihan == 2){
-            string id;
-
+        }else if (pilihan == "2"){
             cout << "\n--- HAPUS PELANGGAN ---" << endl;
-            cout << "Masukkan ID Pelanggan: ";
-            cin >> id;
-
+            id = inputAngka("Masukkan ID Pelanggan: ");
             deleteParent(L, id);
 
-        }else if (pilihan == 3){
-            string id;
-
+        }else if (pilihan == "3"){
             cout << "\n--- CARI PELANGGAN ---" << endl;
-            cout << "Masukkan ID Pelanggan: ";
-            cin >> id;
-
-            adrPelanggan p = findParent(L, id);
+            id = inputAngka("Masukkan ID Pelanggan: ");
+            p = findParent(L, id);
 
             if (p == nullptr){
                 cout << "Pelanggan tidak ditemukan!" << endl;
@@ -82,136 +72,137 @@ int main(){
                 cout << "No HP        : " << p->info.noHP << endl;
             }
 
-        }else if (pilihan == 4){
+        }else if (pilihan == "4"){
             cout << "\n--- DAFTAR PELANGGAN ---" << endl;
             printParent(L);
 
-        }else if (pilihan == 5){
-            string idPelanggan;
-            string idPesanan, jenis, layanan, masuk, selesai;
-            float berat;
-
+        }else if (pilihan == "5"){
             cout << "\n--- TAMBAH PESANAN ---" << endl;
-            cout << "Masukkan ID Pelanggan: ";
-            cin >> idPelanggan;
+            id = inputAngka("Masukkan ID Pelanggan: ");
+            p = findParent(L, idPelanggan);
 
-            adrPelanggan p = findParent(L, idPelanggan);
+            if (p != nullptr){
+                idPesanan = inputAngka("Masukkan ID Pesanan: ");
 
-            if (p == nullptr){
-                cout << "Pelanggan tidak ditemukan!" << endl;
-            }else{
-                cout << "Masukkan ID Pesanan      : ";
-                cin >> idPesanan;
+                if (findChild(L, idPesanan) == nullptr){
+                    cout << "\nPilih Jenis Layanan:" << endl;
+                    cout << "1. Cuci" << endl;
+                    cout << "2. Setrika" << endl;
+                    cout << "3. Cuci+Setrika" << endl;
 
-                if (findChild(L, idPesanan) != nullptr){
-                    cout << "ID pesanan sudah digunakan!" << endl;
-                }else{
-                    cout << "Masukkan Jenis Laundry   : ";
-                    cin >> jenis;
+                    pilLayanan = inputAngka("Pilihan: ");
 
-                    cout << "Pilih Jenis Layanan" << endl;
+                    while (pilLayanan != "1" && pilLayanan != "2" && pilLayanan != "3"){
+                        cout << "Pilihan tidak valid!" << endl;
+                        pilLayanan = inputAngka("Pilihan ulang: ");
+                    }
+                    if (pilLayanan == "1"){
+                        layanan = "Cuci";
+                    }else if (pilLayanan == "2"){
+                        layanan = "Setrika";
+                    }else{
+                        layanan = "Cuci+Setrika";
+                    }
+                    
+                    cout << "\nPilih Paket Kecepatan:" << endl;
                     cout << "1. Reguler" << endl;
                     cout << "2. Express" << endl;
-                    cout << "Pilihan: ";
+                    pilPaket = inputAngka("Pilihan: ");
 
-                    int pilihLayanan;
-                    cin >> pilihLayanan;
+                    while (pilPaket != "1" && pilPaket != "2"){
+                        cout << "Pilihan tidak valid!" << endl;
+                        pilPaket = inputAngka("Pilihan ulang: ");
+                    }
 
-                    if (pilihLayanan == 1){
-                        layanan = "Reguler";
-                    }else if (pilihLayanan == 2){
-                        layanan = "Express";
+                    if (pilPaket == "1"){
+                        paket = "Reguler";
                     }else{
-                        layanan = "";
-                        cout << "Pilihan layanan tidak valid!" << endl;
+                        paket = "Express";
                     }
 
-                    if (layanan != ""){
-                        cout << "Masukkan Berat (kg)      : ";
-                        cin >> berat;
-                        cout << "Masukkan Tanggal Masuk   : ";
-                        cin >> masuk;
-                        cout << "Masukkan Tanggal Selesai : ";
-                        cin >> selesai;
+                    cout << "Masukkan Tanggal Masuk: ";
+                    cin >> masuk;
 
-                        adrPesanan q = createChild(idPesanan, jenis, layanan, masuk, selesai, berat);
-                        insertChild(p, q);
+                    cout << "Masukkan Tanggal Selesai: ";
+                    cin >> selesai;
 
-                        cout << "Pesanan berhasil ditambahkan!" << endl;
-                    }
+                    cout << "Masukkan Berat (kg): ";
+                    cin >> berat;
+
+                    q = createChild(idPesanan, paket, layanan, masuk, selesai, berat);
+
+                    insertChild(p, q);
+
+                    cout << "Pesanan berhasil ditambahkan!" << endl;
+                }else{
+                    cout << "ID Pesanan sudah digunakan!" << endl;
                 }
+            }else{
+                cout << "Pelanggan tidak ditemukan!" << endl;
             }
 
-        }else if (pilihan == 6){
-            string idPelanggan, idPesanan;
-
+        }else if (pilihan == "6"){
             cout << "\n--- HAPUS PESANAN ---" << endl;
-            cout << "Masukkan ID Pelanggan: ";
-            cin >> idPelanggan;
-
-            adrPelanggan p = findParent(L, idPelanggan);
+            id = inputAngka("Masukkan ID Pelanggan: ");
+            p = findParent(L, id);
 
             if (p == nullptr){
                 cout << "Pelanggan tidak ditemukan!" << endl;
             }else{
-                cout << "Masukkan ID Pesanan: ";
-                cin >> idPesanan;
-
+                printChild(p);
+                idPesanan = inputAngka("Masukkan ID Pesanan: ");
                 deleteChild(p, idPesanan);
             }
 
-        }else if (pilihan == 7){
-            string id;
+        }else if (pilihan == "7"){
 
             cout << "\n--- CARI PESANAN ---" << endl;
-            cout << "Masukkan ID Pesanan: ";
-            cin >> id;
-
-            adrPesanan q = findChild(L, id);
+            idPesanan = inputAngka("Masukkan ID Pesanan: ");
+            q = findChild(L, id);
 
             if (q == nullptr){
                 cout << "Pesanan tidak ditemukan!" << endl;
             }else{
                 cout << "\nData Pesanan Ditemukan" << endl;
-                cout << "ID Pesanan      : " << q->info.idPesanan << endl;
-                cout << "Jenis Laundry   : " << q->info.jenisLaundry << endl;
-                cout << "Jenis Layanan   : " << q->info.jenisLayanan << endl;
-                cout << "Berat           : " << q->info.berat << " kg" << endl;
-                cout << "Tanggal Masuk   : " << q->info.tanggalMasuk << endl;
-                cout << "Tanggal Selesai : " << q->info.tanggalSelesai << endl;
-                cout << "Total Biaya     : Rp" << q->info.biaya << endl;
-                cout << "Status          : " << q->info.status << endl;
+                cout << "ID Pesanan        : " << q->info.idPesanan << endl;
+                cout << "Jenis Layanan     : " << q->info.jenisLayanan << endl;
+                cout << "Paket Kecepatan   : " << q->info.paketKecepatan << endl;
+                cout << "Berat             : " << q->info.berat << " kg" << endl;
+                cout << "Tanggal Masuk     : " << q->info.tanggalMasuk << endl;
+                cout << "Tanggal Selesai   : " << q->info.tanggalSelesai << endl;
+                cout << "Total Biaya       : Rp" << q->info.biaya << endl;
+                cout << "Status            : " << q->info.status << endl;
             }
 
-        }else if (pilihan == 8){
-            string id;
-
+        }else if (pilihan == "8"){
             cout << "\n--- CARI PESANAN ---" << endl;
-            cout << "Masukkan ID Pelanggan: ";
-            cin >> id;
-
-            adrPelanggan p = findParent(L, id);
+            id = inputAngka("Masukkan ID Pelanggan: ");
+            p = findParent(L, id);
 
             if (p == nullptr){
                 cout << "Pelanggan tidak ditemukan!" << endl;
             }else{
-                cout << "\nNama Pelanggan :" << p->info.nama << endl;
+                cout << "Nama Pelanggan :" << p->info.nama << endl;
                 printChild(p);
             }
 
-        }else if (pilihan == 9){
+        }else if (pilihan == "9"){
             cout << "\n--- Rekap Biaya Laundry ---" << endl;
             rekapBiaya(L);
 
-        }else if (pilihan == 10){
+        }else if (pilihan == "10"){
             cout << "\n--- Ubah Status Pesanan ---" << endl;
             updateStatus(L);
 
-        }else if (pilihan == 11){
+        }else if (pilihan == "11"){
             cout << "\n--- Laporan Pesanan ---" << endl;
             laporanPesanan(L);
 
-        }else if (pilihan == 0){
+        }else if (pilihan == "12"){
+            cout << "\n--- SEMUA DATA LAUNDRY ---" << endl;
+            printAll(L);
+
+        }else if (pilihan == "0"){
             cout << "\n--- Terima kasih telah menggunakan program!" << endl;
 
         }else{
