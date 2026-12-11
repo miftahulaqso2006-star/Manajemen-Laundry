@@ -5,12 +5,19 @@ using namespace std;
 
 int main(){
     ListPelanggan L;
-    int pilihan = -1;
+    string pilihan;
+    string id, nama, noHP;
+    string idPesanan, layanan, paket;
+    string masuk, selesai;
+    string pilLayanan, pilPaket;
+    adrPelanggan p;
+    adrPesanan q;
+    float berat;
 
     createList(L);
-    insertData(L);
+    insertDataPelanggan(L);
 
-    while (pilihan != 0){
+    while (pilihan != "0"){
         cout << "\n==================================" << endl;
         cout << "     PROGRAM MANAJEMEN LAUNDRY    " << endl;
         cout << "==================================" << endl;
@@ -25,18 +32,15 @@ int main(){
         cout << "9. Rekap Biaya Laundry" << endl;
         cout << "10. Ubah Status Pesanan" << endl;
         cout << "11. Laporan Pesanan" << endl;
+        cout << "12. Tampilkan Semua Pesanan" << endl;
         cout << "0. Keluar" << endl;
         cout << "==================================" << endl;
-        cout << "Pilih menu: ";
-        cin >> pilihan;
+        pilihan = inputAngka("Pilih menu; ");
 
-        if (pilihan == 1){
-            string id, nama, noHP;
-
+        if (pilihan == "1"){
             cout << "\n--- TAMBAH PELANGGAN ---" << endl;
-            cout << "Masukkan ID Pelanggan : ";
-            cin >> id;
-
+            id = inputAngka("Masukkan ID Pelanggan : ");
+            
             if (findParent(L, id) != nullptr){
                 cout << "ID pelanggan sudah digunakan!" << endl;
             }else{
