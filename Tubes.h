@@ -57,7 +57,7 @@ void deleteChild(adrPelanggan p, string idPesanan);
 void printChild(adrPelanggan p);
 adrPesanan findChild(ListPelanggan L, string idPesanan);
 void printAll(ListPelanggan L);
-int hitungBiaya(float berat, string layanan);
+int hitungBiaya(float berat, string layanan, string paket);
 void rekapBiaya(ListPelanggan L);
 bool updateStatus(ListPelanggan &L);
 void laporanPesanan(ListPelanggan L);
