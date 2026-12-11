@@ -8,9 +8,9 @@ int main(){
     int pilihan = -1;
 
     createList(L);
+    insertData(L);
 
     while (pilihan != 0){
-
         cout << "\n==================================" << endl;
         cout << "     PROGRAM MANAJEMEN LAUNDRY    " << endl;
         cout << "==================================" << endl;
