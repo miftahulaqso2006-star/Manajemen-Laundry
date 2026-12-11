@@ -107,7 +107,7 @@ adrPesanan createChild(string id, string paket, string layanan, string masuk, st
     q->info.berat = berat;
     q->info.tanggalMasuk = masuk;
     q->info.tanggalSelesai = selesai;
-    q->info.biaya = hitungBiaya(berat, layanan);
+    q->info.biaya = hitungBiaya(berat, layanan, paket);
     q->info.status = "Menunggu";
     q->next = nullptr;
 
@@ -289,16 +289,15 @@ bool updateStatus(ListPelanggan &L){
         cout << "1. Menunggu" << endl;
         cout << "2. Diproses" << endl;
         cout << "3. Selesai" << endl;
-        pilihan = inputAngka("Pilihan; ");
-        cin >> pilihan;
+        pilihan = inputAngka("Pilihan: ");
 
-        if (pilihan == 1){
+        if (pilihan == "1"){
             q->info.status = "Menunggu";
             cout << "Status berhasil diubah!" << endl;
-        }else if (pilihan == 2){
+        }else if (pilihan == "2"){
             q->info.status = "Diproses";
             cout << "Status berhasil diubah!" << endl;
-        }else if (pilihan == 3){
+        }else if (pilihan == "3"){
             q->info.status = "Selesai";
             cout << "Status berhasil diubah!" << endl;
         }else{
@@ -383,7 +382,7 @@ string inputAngka(string pesan){
         cin >> s;
 
         valid = true;
-        while (s[i] < s.length()){
+        while (s[i] != '\0'){
             if (s[i] < '0' || s[i] > '9'){
                 valid = false;
             }
@@ -406,7 +405,7 @@ string inputHuruf(string pesan){
         cin >> s;
 
         valid = true;
-        while (s[i] < s.length()){
+        while (s[i] != '\0'){
             if (!((s[i] >= 'a' && s[i] <= 'z') || (s[i] >= 'A' && s[i] <= 'Z'))){
                 valid = false;
             }
