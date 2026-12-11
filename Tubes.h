@@ -15,8 +15,8 @@ struct Pelanggan{
 
 struct Pesanan{
     string idPesanan;
-    string jenisLaundry;
     string jenisLayanan;
+    string paketKecepatan;
     float berat;
     int biaya;
     string tanggalMasuk;
