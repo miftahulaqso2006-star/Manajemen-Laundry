@@ -165,7 +165,7 @@ void printChild(adrPelanggan p){
         while (q != nullptr){
             cout << "ID Pesanan        :" << q->info.idPesanan << endl;
             cout << "Jenis Layanan     :" << q->info.jenisLayanan << endl;
-            cout << "Paket Kecepatan   :" << q->info.paketKecepetan << endl;
+            cout << "Paket Kecepatan   :" << q->info.paketKecepatan << endl;
             cout << "Berat             :" << q->info.berat << " kg" << endl;
             cout << "Tanggal Masuk     :" << q->info.tanggalMasuk << endl;
             cout << "Tanggal Selesai   :" << q->info.tanggalSelesai << endl;
@@ -219,7 +219,7 @@ void printAll(ListPelanggan L){
 }
 
 int hitungBiaya(float berat, string layanan, string paket){
-    int tarif;
+    int tarif = 0;
 
     if (layanan == "Cuci"){
         if (paket == "Reguler"){
@@ -246,13 +246,14 @@ int hitungBiaya(float berat, string layanan, string paket){
 void rekapBiaya(ListPelanggan L){
     adrPelanggan p = L.first;
     int totalSemua = 0;
-    int totalPelanggan = 0;
+    int totalPelanggan;
 
     if (p == nullptr){
         cout << "Tidak ada data" << endl;
     }else{
         while (p != nullptr){
             adrPesanan q = p->firstChild;
+            totalPelanggan = 0;
 
             while (q != nullptr){
                 totalPelanggan = totalPelanggan + q->info.biaya;
@@ -342,40 +343,40 @@ void insertDataPelanggan(ListPelanggan &L){
 
     p = createParent("0001", "IlhamA", "08123456789");
     insertParent(L, p);
-    q = createChild("001", "Cuci", "Reguler", "01-12-2026", "03-12-2026", 3);
+    q = createChild("001", "Reguler", "Cuci",  "01-12-2026", "03-12-2026", 3);
     insertChild(p,q);
-    q = createChild("002", "Cuci+Setrika", "Reguler", "01-12-2026", "03-12-2026", 2);
+    q = createChild("002", "Reguler", "Cuci+Setrika", "01-12-2026", "03-12-2026", 2);
     insertChild(p,q);
 
     p = createParent("0002", "Dimas", "08219494303");
     insertParent(L, p);
-    q = createChild("001", "Cuci+Setrika", "Reguler", "01-12-2026", "03-12-2026", 4);
+    q = createChild("001", "Reguler", "Cuci+Setrika", "01-12-2026", "03-12-2026", 4);
     insertChild(p,q);
 
     p = createParent("0003", "Siti", "08112429298");
     insertParent(L, p);
-    q = createChild("001", "Cuci+Setrika", "Express", "02-12-2026", "03-12-2026", 3);
+    q = createChild("001", "Express", "Cuci+Setrika", "02-12-2026", "03-12-2026", 3);
     insertChild(p,q);
 
     p = createParent("0004", "Budi", "08123840284");
     insertParent(L, p);
-    q = createChild("001", "Cuci+Setrika", "Reguler", "02-12-2026", "04-12-2026", 2);
+    q = createChild("001", "Reguler", "Cuci+Setrika", "02-12-2026", "04-12-2026", 2);
     insertChild(p,q);
-    q = createChild("002", "Setrika", "Express", "02-12-2026", "03-12-2026", 1);
+    q = createChild("002", "Express", "Setrika", "02-12-2026", "03-12-2026", 1);
     insertChild(p,q);
 
     p = createParent("0005", "Yanti", "08139485028");
     insertParent(L, p);
-    q = createChild("001", "Cuci", "Express", "05-12-2026", "06-12-2026", 3);
+    q = createChild("001", "Express", "Cuci", "05-12-2026", "06-12-2026", 3);
     insertChild(p,q);
-    q = createChild("002", "Setrika", "Express", "09-12-2026", "10-12-2026", 1);
+    q = createChild("002", "Express", "Setrika", "09-12-2026", "10-12-2026", 1);
     insertChild(p,q);
 }
 
 string inputAngka(string pesan){
     string s;
     bool valid = false;
-    int i = 0;
+    int i;
     
     while (!valid){
         cout << pesan;
@@ -383,6 +384,7 @@ string inputAngka(string pesan){
 
         valid = true;
         while (s[i] != '\0'){
+            i = 0;
             if (s[i] < '0' || s[i] > '9'){
                 valid = false;
             }
@@ -398,13 +400,14 @@ string inputAngka(string pesan){
 string inputHuruf(string pesan){
     string s;
     bool valid = false;
-    int i = 0;
+    int i;
     
     while (!valid){
         cout << pesan;
         cin >> s;
 
         valid = true;
+        i = 0;
         while (s[i] != '\0'){
             if (!((s[i] >= 'a' && s[i] <= 'z') || (s[i] >= 'A' && s[i] <= 'Z'))){
                 valid = false;
