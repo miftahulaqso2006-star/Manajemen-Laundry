@@ -420,3 +420,62 @@ string inputHuruf(string pesan){
     }
     return s;
 }
+
+void sortPesanan(adrPelanggan p, int urutan){
+    adrPesanan a;
+    adrPesanan b;
+    pesanan temp;
+    bool tukar;
+
+    a = p->firstChild;
+    while (a != nullptr){
+        b = a->next;
+        while (b != nullptr){
+            tukar = false;
+            
+            if (urutan == 1 && a->info.biaya > b->info.biaya){
+                tukar = true;
+            }
+            if (urutan == 2 && a->info.biaya < b->info.biaya){
+                tukar = true;
+            }
+            if (tukar){
+                temp = a->info;
+                a->info = b->info;
+                b->info = temp;
+            }
+            b = b->next;
+        }
+        a = a->next;
+    }
+}
+
+void sortPelanggan(ListPelanggan &L){
+    adrPelanggan a;
+    adrPelanggan b;
+    Pelanggan tempInfo;
+    adrPesanan tempFirst;
+    adrPesanan tempLast;
+
+    a = L.first;
+    while (a != nullptr){
+        b = a->next;
+        while (b != nullptr){
+            if (a->info.nama > b->info.nama){
+                tempInfo = a->info;
+                a->info = b->info;
+                b->info = tempInfo;
+
+                tempFirst = a->firstChild;
+                a->firstChild = b->firstChild;
+                b->firstChild = tempFirst;
+
+                tempLast = a->lastChild;
+                a->lastChild = b->lastChild;
+                b->lastChild = tempLast;
+            }
+            b = b->next;
+        }
+        a = a->next;
+    }
+}
