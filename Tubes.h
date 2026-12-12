@@ -64,5 +64,7 @@ void laporanPesanan(ListPelanggan L);
 void insertDataPelanggan(ListPelanggan &L);
 string inputAngka(string pesan);
 string inputHuruf(string pesan);
+void sortPesanan(adrPelanggan p, int urutan);
+void sortPelanggan(ListPelanggan &L);
 
 #endif // TUBES_H_INCLUDED
